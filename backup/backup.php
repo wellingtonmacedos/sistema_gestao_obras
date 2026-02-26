@@ -26,14 +26,25 @@ $cmd = "mysqldump --user=" . DB_USER . " --password=" . DB_PASS . " --host=" . D
 system($cmd, $output, $return_var);
 
 if ($return_var === 0) {
+    // Registrar no banco
+    try {
+        $user_id = isset($_SESSION['user_id']) ? $_SESSION['user_id'] : null;
+        $tipo = (php_sapi_name() === 'cli') ? 'AUTOMATICO' : 'MANUAL';
+        
+        $stmt = $pdo->prepare("INSERT INTO system_backups (arquivo, usuario_id, tipo) VALUES (?, ?, ?)");
+        $stmt->execute([$filename, $user_id, $tipo]);
+    } catch (Exception $e) {
+        // Silencioso se tabela não existir ainda
+    }
+
     if (php_sapi_name() !== 'cli') {
-        header("Location: ../settings.php?msg=backup_success");
+        header("Location: ../admin_backup.php?msg=backup_success");
     } else {
         echo "Backup realizado com sucesso: $filename\n";
     }
 } else {
     if (php_sapi_name() !== 'cli') {
-        header("Location: ../settings.php?error=backup_failed");
+        header("Location: ../admin_backup.php?error=backup_failed");
     } else {
         echo "Erro ao realizar backup.\n";
     }

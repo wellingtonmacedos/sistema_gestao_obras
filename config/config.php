@@ -1,6 +1,6 @@
 <?php
 // Versão do Sistema
-define('SYSTEM_VERSION', '6.1 ERP - DEMO Comercial');
+define('SYSTEM_VERSION', '6.2 ERP - Backup & Maintenance');
 define('DEMO_MODE', true);
 
 // Configurações do Banco de Dados

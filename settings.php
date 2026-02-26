@@ -66,8 +66,19 @@ $stmt = $pdo->query("SELECT * FROM settings LIMIT 1");
 $current_settings = $stmt->fetch();
 
 // Listar Backups
-$backups = glob('backup/*.sql');
-rsort($backups); // Mais recentes primeiro
+$backup_files = glob('backup/*.sql');
+rsort($backup_files); // Mais recentes primeiro
+
+// Buscar metadados
+$backup_meta = [];
+try {
+    $stmt = $pdo->query("SELECT * FROM system_backups");
+    while ($row = $stmt->fetch()) {
+        $backup_meta[$row['arquivo']] = $row;
+    }
+} catch (Exception $e) {
+    // Tabela pode não existir ainda
+}
 
 include 'includes/header.php';
 ?>
@@ -160,15 +171,37 @@ include 'includes/header.php';
 
                     <h6 class="mt-3">Backups Disponíveis</h6>
                     <ul class="list-group">
-                        <?php foreach ($backups as $backup): ?>
+                        <?php foreach ($backup_files as $file_path): 
+                            $filename = basename($file_path);
+                            $meta = $backup_meta[$filename] ?? null;
+                            $user_name = 'Sistema';
+                            $type = 'AUTOMATICO';
+                            
+                            if ($meta) {
+                                $type = $meta['tipo'];
+                                if (!empty($meta['usuario_id'])) {
+                                    $stmt_u = $pdo->prepare("SELECT name FROM users WHERE id = ?");
+                                    $stmt_u->execute([$meta['usuario_id']]);
+                                    $u = $stmt_u->fetch();
+                                    if ($u) $user_name = $u['name'];
+                                }
+                            }
+                        ?>
                             <li class="list-group-item d-flex justify-content-between align-items-center">
-                                <?php echo basename($backup); ?>
-                                <a href="<?php echo $backup; ?>" class="btn btn-sm btn-outline-secondary" download>
+                                <div>
+                                    <strong><?php echo $filename; ?></strong><br>
+                                    <small class="text-muted">
+                                        Data: <?php echo date('d/m/Y H:i', filemtime($file_path)); ?> | 
+                                        Tipo: <?php echo $type; ?> | 
+                                        Por: <?php echo $user_name; ?>
+                                    </small>
+                                </div>
+                                <a href="<?php echo $file_path; ?>" class="btn btn-sm btn-outline-secondary" download>
                                     <i class="fas fa-download"></i>
                                 </a>
                             </li>
                         <?php endforeach; ?>
-                        <?php if (empty($backups)): ?>
+                        <?php if (empty($backup_files)): ?>
                             <li class="list-group-item text-muted">Nenhum backup encontrado.</li>
                         <?php endif; ?>
                     </ul>

@@ -69,6 +69,9 @@
         <li class="<?php echo basename($_SERVER['PHP_SELF']) == 'settings.php' ? 'active' : ''; ?>">
             <a href="settings.php"><i class="fas fa-cogs"></i> Configurações</a>
         </li>
+        <li class="<?php echo basename($_SERVER['PHP_SELF']) == 'admin_backup.php' ? 'active' : ''; ?>">
+            <a href="admin_backup.php"><i class="bi bi-database"></i> Backup & Manutenção</a>
+        </li>
         <?php endif; ?>
         
         <li class="<?php echo basename($_SERVER['PHP_SELF']) == 'about.php' ? 'active' : ''; ?>">
@@ -83,6 +86,6 @@
     </ul>
     
     <div class="sidebar-footer p-3 text-center small text-white-50">
-        ERP Estratégico para Construtoras - v6.1 DEMO Comercial
+        ERP Estratégico para Construtoras - v6.2 ERP - Backup & Maintenance
     </div>
 </nav>
