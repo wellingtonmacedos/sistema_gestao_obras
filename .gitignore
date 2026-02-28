@@ -1,0 +1,8 @@
+database.php
+database.php.production
+config_installed.lock
+install.lock
+*.zip
+*.log
+.DS_Store
+Thumbs.db

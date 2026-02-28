@@ -1,0 +1,34 @@
+gestao-obras.cwcompany.com.br
+
+Usuário: cwcompa1_gestao-obras
+Banco de dados: cwcompa1_gestao-obras
+password: 3%D&2%IJp9W.0C.(
+
+Para implantar o sistema na sua hospedagem gestao-obras.cwcompany.com.br , siga estes passos. Criei um arquivo database.php.production na raiz com as credenciais que você forneceu para facilitar.
+
+### Passo 1: Preparar os Arquivos
+1. Compactar: Crie um arquivo .zip contendo todos os arquivos e pastas da raiz do projeto ( C:\trae_projects\Sistema_gestao_obras\ ).
+2. Upload:
+   - Acesse o cPanel da sua hospedagem.
+   - Vá em Gerenciador de Arquivos .
+   - Navegue até a pasta do subdomínio (provavelmente public_html/gestao-obras ou apenas gestao-obras ).
+   - Faça o upload do .zip e extraia os arquivos lá.
+### Passo 2: Configurar o Banco de Dados
+1. Configuração de Conexão:
+   
+   - No Gerenciador de Arquivos, procure pelo arquivo database.php.production que eu criei.
+   - Renomeie-o para database.php .
+   - O sistema passará a usar automaticamente essas credenciais.
+2. Importar Tabelas:
+   
+   - Acesse o phpMyAdmin no seu cPanel.
+   - Selecione o banco de dados cwcompa1_gestao-obras .
+   - Vá na aba Importar .
+   - Selecione o arquivo database/schema.sql (que está na pasta database que você enviou).
+   - Execute a importação.
+   - Nota: Se houver arquivos de atualização ( update_v*.sql ), você pode importá-los na sequência cronológica se o schema.sql não estiver na última versão, mas geralmente o schema base já resolve a estrutura inicial.
+### Passo 3: Verificações Finais
+1. Permissões: Garanta que as pastas backups/ e uploads/ tenham permissão de escrita (755 ou 777, dependendo da hospedagem).
+2. Acesso: Acesse http://gestao-obras.cwcompany.com.br no navegador.
+3. Login: Use o usuário padrão (admin/admin ou o que estiver definido em seed_demo_user.php se você importou dados de demonstração).
+Dica de Segurança: Após verificar que tudo funciona, exclua o arquivo setup.php e system_check.php do servidor.

@@ -1,21 +1,62 @@
 <?php
 // Versão do Sistema
-define('SYSTEM_VERSION', '6.2 ERP - Backup & Maintenance');
-define('DEMO_MODE', true);
+define('SYSTEM_VERSION', '6.3 ERP - Production Ready');
+
+/* 
+|-------------------------------------------------------------------------- 
+| AMBIENTE DO SISTEMA 
+|-------------------------------------------------------------------------- 
+| production | development 
+*/ 
+
+define('APP_ENV', 'production'); 
+
+/* 
+|-------------------------------------------------------------------------- 
+| CONFIGURAÇÃO DE ERROS 
+|-------------------------------------------------------------------------- 
+*/ 
+
+if (APP_ENV === 'production') { 
+    ini_set('display_errors', 0); 
+    error_reporting(0); 
+} else { 
+    ini_set('display_errors', 1); 
+    error_reporting(E_ALL); 
+} 
+
+/* 
+|-------------------------------------------------------------------------- 
+| URL BASE DINÂMICA 
+|-------------------------------------------------------------------------- 
+*/ 
+
+define('BASE_URL', ( 
+    (isset($_SERVER['HTTPS']) && $_SERVER['HTTPS'] === 'on') ? "https" : "http" 
+) . "://" . $_SERVER['HTTP_HOST'] . dirname($_SERVER['SCRIPT_NAME']));
+define('DEMO_MODE', false);
+
+if (!defined('APP_KEY')) { 
+    define('APP_KEY', bin2hex(random_bytes(32))); 
+}
 
 // Configurações do Banco de Dados
+// Carregar database.php se existir (gerado pelo setup.php)
+if (file_exists(__DIR__ . '/../database.php')) {
+    require_once __DIR__ . '/../database.php';
+} else {
+    // Padrão para desenvolvimento ou instalação legada
+    define('DB_HOST', 'localhost');
+    define('DB_NAME', 'sistema_obras');
+    define('DB_USER', 'root');
+    define('DB_PASS', '');
+}
+
 // Se o arquivo config.php for acessado diretamente sem instalação, redirecionar
-if (!file_exists(__DIR__ . '/../install.lock') && file_exists(__DIR__ . '/../install/index.php')) {
+if (!file_exists(__DIR__ . '/../install.lock') && !file_exists(__DIR__ . '/../config_installed.lock') && file_exists(__DIR__ . '/../install/index.php')) {
     header("Location: install/index.php");
     exit;
 }
-
-// Carregar credenciais (idealmente em .env, mas mantendo simples para cPanel)
-// As credenciais abaixo devem ser preenchidas pelo instalador
-define('DB_HOST', 'localhost');
-define('DB_NAME', 'sistema_obras');
-define('DB_USER', 'root');
-define('DB_PASS', '');
 
 try {
     $pdo = new PDO("mysql:host=" . DB_HOST . ";dbname=" . DB_NAME . ";charset=utf8", DB_USER, DB_PASS);

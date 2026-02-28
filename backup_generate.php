@@ -10,9 +10,9 @@ if ((isset($_SESSION['user_role']) && $_SESSION['user_role'] !== 'admin') && (!i
 $filename = "backup_" . date("Ymd_His") . ".sql"; 
 $filepath = "backups/" . $filename; 
 
-// Ajuste para comando mais robusto (igual ao backup/backup.php)
-$cmd = "mysqldump --user=" . DB_USER . " --password=" . DB_PASS . " --host=" . DB_HOST . " " . DB_NAME . " > " . $filepath;
-exec($cmd); 
+// Ajuste para comando mais robusto
+$command = "mysqldump -h " . DB_HOST . " -u " . DB_USER . " -p'" . DB_PASS . "' " . DB_NAME . " > " . $filepath;
+shell_exec($command); 
 
 $stmt = $pdo->prepare(" 
 INSERT INTO system_backups (arquivo,usuario_id,tipo) 

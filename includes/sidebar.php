@@ -40,9 +40,7 @@
                 </li>
             </ul>
         </li>
-        <li class="<?php echo basename($_SERVER['PHP_SELF']) == 'suppliers.php' ? 'active' : ''; ?>">
-            <a href="suppliers.php"><i class="fas fa-truck"></i> Fornecedores</a>
-        </li>
+
         <li class="<?php echo basename($_SERVER['PHP_SELF']) == 'team.php' ? 'active' : ''; ?>">
             <a href="team.php"><i class="fas fa-users"></i> Equipe</a>
         </li>
@@ -86,6 +84,6 @@
     </ul>
     
     <div class="sidebar-footer p-3 text-center small text-white-50">
-        ERP Estratégico para Construtoras - v6.2 ERP - Backup & Maintenance
+        ERP Estratégico para Construtoras - v6.3 ERP - Production Ready
     </div>
 </nav>

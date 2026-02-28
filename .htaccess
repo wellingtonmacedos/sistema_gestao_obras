@@ -1,0 +1,11 @@
+RewriteEngine On
+
+# Forçar HTTPS
+RewriteCond %{HTTPS} !=on
+RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
+
+# Bloquear acesso a config
+<Files config.php>
+  Order allow,deny
+  Deny from all
+</Files>
